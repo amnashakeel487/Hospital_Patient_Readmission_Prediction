@@ -744,6 +744,34 @@ if page == "Home":
 
     st.write("")
 
+    info_col1, info_col2 = st.columns(2)
+    with info_col1:
+        st.markdown("""
+        <div class="info-list-card-teal" style="height: 100%; margin-bottom: 0;">
+            <div class="info-list-title">Feature Information</div>
+            <p class="info-list-desc">
+                The dataset contains <strong>44 original input features</strong>. After preprocessing,
+                categorical variables are converted into numerical features using One-Hot Encoding,
+                resulting in <strong>2,414 transformed features</strong>. ANOVA F-test feature selection
+                then selects the top <strong>500 features</strong> for model training and prediction.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with info_col2:
+        st.markdown("""
+        <div class="info-list-card-coral" style="height: 100%; margin-bottom: 0;">
+            <div class="info-list-title">Final Prediction Model: Random Forest</div>
+            <p class="info-list-desc">
+                All <strong>10 machine learning algorithms</strong> were trained and evaluated on the
+                prepared dataset, and <strong>Random Forest</strong> was selected as the final model
+                for generating predictions on new patient data.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.write("")
+
     with st.container(border=True):
         st.subheader("Project Overview")
         st.write("""
@@ -1073,12 +1101,10 @@ elif page == "About the Project":
         **Project Title:** Machine Learning-Based Prediction of
         30-Day Hospital Readmission in Diabetic Patients.
 
-        **Objective:** To develop and evaluate Machine Learning
+        **Objective:** To develop and evaluate machine learning
         models that estimate whether a diabetic patient will be
-        readmitted to the hospital within 30 days.
-
-        This prediction is made using hospital encounter information
-        available at discharge.
+        readmitted to the hospital within 30 days using hospital
+        encounter information available at discharge.
         """)
 
     st.write("")
@@ -1109,29 +1135,84 @@ elif page == "About the Project":
 
     st.write("")
 
-    # 3. Methodology
+    # 3. Target Variable Definition
     with st.container(border=True):
-        st.header("3. Project Methodology")
+        st.header("3. Target Variable Definition")
+        st.write(
+            "The model performs **binary classification** to estimate "
+            "the likelihood of hospital readmission within 30 days:"
+        )
+
+        t_col1, t_col2 = st.columns(2)
+        with t_col1:
+            st.markdown("""
+            <div class="info-list-card-coral">
+                <div class="info-list-title">Class 1 — Readmitted Within 30 Days</div>
+                <p class="info-list-desc">
+                    Patient encounter recorded as readmitted in less than 30 days (<code>&lt;30</code>).
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
+        with t_col2:
+            st.markdown("""
+            <div class="info-list-card-teal">
+                <div class="info-list-title">Class 0 — Not Readmitted Within 30 Days</div>
+                <p class="info-list-desc">
+                    Patient encounter recorded as not readmitted (<code>NO</code>) or readmitted after 30 days (<code>&gt;30</code>).
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
+
+    st.write("")
+
+    # 4. Project Methodology
+    with st.container(border=True):
+        st.header("4. Project Methodology")
 
         methodology = [
-            ("Data Collection", "Obtained the diabetes hospital dataset."),
-            ("Data Preprocessing", "Handled missing values, removed unnecessary features, and encoded categorical variables."),
-            ("Feature Selection", "Selected 500 features using the ANOVA F-test."),
-            ("Class Imbalance Handling", "Applied Random Oversampling to the training data."),
-            ("Model Training", "Implemented and evaluated 10 Machine Learning algorithms."),
-            ("Model Evaluation", "Compared models using six performance metrics."),
-            ("Prediction Interface", "Integrated the selected Random Forest model with Streamlit.")
+            (
+                "Data Preprocessing",
+                "- **Numerical missing values:** Handled using median imputation.\n"
+                "- **Categorical missing values:** Replaced with the category `Missing`.\n"
+                "- **Numerical scaling:** Standardized using `StandardScaler`.\n"
+                "- **Categorical encoding:** Encoded using `OneHotEncoder`."
+            ),
+            (
+                "Feature Selection",
+                "- **Technique:** `SelectKBest`\n"
+                "- **Statistical method:** ANOVA F-test\n"
+                "- **Selected features:** `500`\n\n"
+                "Feature selection reduces the number of transformed features (from 2,414 down to 500) used by the models."
+            ),
+            (
+                "Class Imbalance Handling",
+                "- **Technique:** `RandomOverSampler`\n"
+                "- **Sampling strategy:** `0.5`\n"
+                "- **Application scope:** Applied only to the training data.\n\n"
+                "Test data remained unchanged to preserve realistic evaluation."
+            ),
+            (
+                "Train-Test Split",
+                "- **Training data:** 80%\n"
+                "- **Testing data:** 20%\n"
+                "- **Method:** Stratified train-test split\n"
+                "- **Random state:** `42`"
+            ),
+            (
+                "Model Training and Evaluation",
+                "All 10 required machine learning algorithms were trained and evaluated using the prepared dataset."
+            )
         ]
 
         for title, description in methodology:
             with st.expander(title):
-                st.write(description)
+                st.markdown(description)
 
     st.write("")
 
-    # 4. Algorithms
+    # 5. Machine Learning Algorithms
     with st.container(border=True):
-        st.header("4. Machine Learning Algorithms")
+        st.header("5. Machine Learning Algorithms")
 
         algorithms = [
             "Logistic Regression",
@@ -1158,14 +1239,14 @@ elif page == "About the Project":
 
     st.write("")
 
-    # 5. Evaluation Metrics
+    # 6. Evaluation Metrics
     with st.container(border=True):
-        st.header("5. Evaluation Metrics")
+        st.header("6. Evaluation Metrics")
 
         metrics = {
-            "Accuracy": "Measures the overall proportion of correct predictions.",
-            "Precision": "Measures how many predicted readmissions were actually readmissions.",
-            "Recall": "Measures how many actual readmissions were correctly identified.",
+            "Accuracy": "Overall proportion of correct predictions.",
+            "Precision": "Proportion of predicted readmissions that were actual readmissions.",
+            "Recall": "Proportion of actual readmissions correctly identified.",
             "F1 Score": "Harmonic mean of precision and recall.",
             "ROC-AUC": "Measures the model's ability to distinguish between the two classes.",
             "PR-AUC": "Summarizes the precision-recall trade-off."
@@ -1182,25 +1263,87 @@ elif page == "About the Project":
                     </div>
                 """, unsafe_allow_html=True)
 
+        st.write("")
+        st.info(
+            "Confusion matrices were also used to examine true positives, "
+            "true negatives, false positives, and false negatives."
+        )
+
     st.write("")
 
-    # 6. Limitations
+    # 7. Model Selection
     with st.container(border=True):
-        st.header("6. Limitations")
+        st.header("7. Model Selection")
+        st.write(
+            "All 10 machine learning algorithms were evaluated and compared. "
+            "**Random Forest** was selected as the final prediction model because "
+            "it achieved the highest **F1 Score**, **ROC-AUC**, and **PR-AUC** "
+            "among the evaluated models."
+        )
+
+        rf_col1, rf_col2, rf_col3 = st.columns(3)
+        with rf_col1:
+            st.metric("Accuracy", "70.25%")
+            st.metric("F1 Score", "29.32%")
+        with rf_col2:
+            st.metric("Precision", "19.95%")
+            st.metric("ROC-AUC", "0.6901")
+        with rf_col3:
+            st.metric("Recall", "55.31%")
+            st.metric("PR-AUC", "0.2371")
+
+        st.write("")
+        st.caption(
+            "The Streamlit prediction interface uses the saved Random Forest model, "
+            "while the Model Comparison page displays the evaluation results of all 10 algorithms."
+        )
+
+    st.write("")
+
+    # 8. Privacy Considerations
+    with st.container(border=True):
+        st.header("8. Privacy Considerations")
+        st.write(
+            "This project uses a publicly available dataset from the UCI Machine Learning "
+            "Repository for academic and educational research. The application is an "
+            "educational prototype and is not intended to collect or store real patient "
+            "medical records. Users should avoid entering identifiable or confidential "
+            "patient information."
+        )
+
+    st.write("")
+
+    # 9. Fairness Considerations
+    with st.container(border=True):
+        st.header("9. Fairness Considerations")
+        st.write(
+            "The dataset contains demographic information such as age, gender, and race. "
+            "Machine learning models may perform differently across demographic groups. "
+            "This project does not establish that the models are fair across all patient "
+            "populations. Further subgroup evaluation and independent validation would be "
+            "required before any real-world application."
+        )
+
+    st.write("")
+
+    # 10. Limitations
+    with st.container(border=True):
+        st.header("10. Limitations")
         st.warning("""
-        - The dataset is from US hospitals during 1999–2008.
+        - The dataset covers US hospitals from 1999–2008 and may not represent current healthcare practices.
         - The target classes are imbalanced.
-        - The train-test split was encounter-level, not patient-level.
-        - Some algorithms were trained using smaller training subsets.
+        - The train-test split was encounter-level rather than patient-level, so encounters from the same patient may appear in both sets.
+        - Some algorithms were trained using smaller training subsets, so their training conditions were not identical.
+        - The models have not been externally validated on independent hospital data.
         - Model performance does not establish clinical validity.
         - The system is an educational research prototype.
         """)
 
     st.write("")
 
-    # 7. Important Disclaimer
+    # 11. Important Disclaimer
     with st.container(border=True):
-        st.header("7. Important Disclaimer")
+        st.header("11. Important Disclaimer")
         st.info("""
         This application is developed for academic and educational
         research purposes only.
